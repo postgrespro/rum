@@ -146,8 +146,12 @@ rumhandler(PG_FUNCTION_ARGS)
 	amroutine->amgettuple = rumgettuple;
 	amroutine->amgetbitmap = rumgetbitmap;
 	amroutine->amendscan = rumendscan;
+/* ammarkpos and amrestrpos were removed from IndexAmRoutine; the position
+ * of a scan is now saved by the table AM */
+#if PG_VERSION_NUM < 200000
 	amroutine->ammarkpos = NULL;
 	amroutine->amrestrpos = NULL;
+#endif
 #if PG_VERSION_NUM >= 100000
 	amroutine->amestimateparallelscan = NULL;
 	amroutine->aminitparallelscan = NULL;
