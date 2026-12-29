@@ -777,8 +777,8 @@ cmpEntries(RumState *rumstate, RumScanEntry e1, RumScanEntry e2)
 static int
 scan_entry_cmp(const void *p1, const void *p2, void *arg)
 {
-	RumScanEntry e1 = *((RumScanEntry *) p1);
-	RumScanEntry e2 = *((RumScanEntry *) p2);
+	RumScanEntry e1 = *((const RumScanEntry *) p1);
+	RumScanEntry e2 = *((const RumScanEntry *) p2);
 
 	return -cmpEntries(arg, e1, e2);
 }

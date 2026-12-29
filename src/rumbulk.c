@@ -261,7 +261,7 @@ rumInsertBAEntries(BuildAccumulator *accum,
 static int
 qsortCompareItemPointers(const void *a, const void *b)
 {
-	int			res = rumCompareItemPointers((ItemPointer) a, (ItemPointer) b);
+	int			res = rumCompareItemPointers((const ItemPointerData *) a, (const ItemPointerData *) b);
 
 	/* Assert that there are no equal item pointers being sorted */
 	Assert(res != 0);
